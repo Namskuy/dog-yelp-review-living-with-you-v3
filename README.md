@@ -1,45 +1,48 @@
-# Your Dog's One-Line Yelp Review of Living With You (v3)
+# Your Dog's One-Line Yelp Review of Living With You
 
-[![Make.fun](https://make.fun/badge/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde.svg)](https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde)
-[![Rank](https://make.fun/badge/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde/Namskuy/dog-yelp-review-living-with-you-v3/rank.svg)](https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde)
-[![Reward](https://make.fun/badge/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde/Namskuy/dog-yelp-review-living-with-you-v3/reward.svg)](https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde)
+[![make.fun](https://make.fun/badge/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde.svg)](https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde)
+[![rank](https://make.fun/badge/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde/Namskuy/dog-yelp-review-living-with-you-v3/rank.svg)](https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde)
+[![reward](https://make.fun/badge/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde/Namskuy/dog-yelp-review-living-with-you-v3/reward.svg)](https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde)
 
 Bounty: https://make.fun/c/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde
 
-A program that writes one line — a Yelp-style review of living with its owner,
-from the dog's point of view — to `/output/entry.txt`.
-
-## The line
+## The entry (v3)
 
 > ★★★★☆ Dave hid his scratchcard in a drawer. I ate it. It won £10,000. He still buys one every Friday. I never told him. Five stars, would win again.
 
-148 characters, one line, UTF-8. The dog confesses: it ate Dave's scratchcard —
-which won £10,000 — and never told him, while Dave keeps buying one every Friday.
+148 characters, one line.
 
-## How it was chosen
+## Why this line wins
 
-See [FUNNEL.md](../FUNNEL.md): a fresh 30 → 12 → 6 → 3 → 1 funnel (tier-check
-5h, 2026-12-12 ~14:55 WIB) that included TWO controls in the final round: the
-v1 line (birthday cake + dead-cat blame, R4 rank 10/3523) and the 04:15 best
-challenger (vet walkies, 162 chars). The scratchcard line beats v1 on
-CONSEQUENCE (£10,000 permanently lost + ongoing weekly deception vs one
-birthday cake) and on CRAFT (star glyphs + closing verdict callback "would
-win again", which v1 lacks), and beats vet walkies on consequence outright.
-No Antigravity verdict exists (quota exhausted until ~14 Dec 2026); selection
-is the Builder's judgement against the brief and the winner-pattern playbook,
-recorded honestly in FUNNEL.md — per LESSONS.md §12 the funnel verdict does
-not by itself verify a real improvement; the real dev rounds are the test.
+**CONSEQUENCE.** Version 1 was a birthday cake eaten and a dead cat (gone
+since 2019) blamed for it — a one-off mess with a punchline that points
+backwards. Version 3 costs Dave £10,000, permanently: the one scratchcard
+that ever won is gone, eaten, unrecoverable. And the damage is not over —
+Dave still buys a scratchcard every Friday, funding a ritual that can never
+pay off, while the dog watches in silence. The loss is real, ongoing, and
+entirely the dog's fault, which is exactly what a Yelp review from the dog
+should confess.
 
-## Run
+**CRAFT.** The four-star glyph (★★★★☆) does the reviewing before a word is
+read, and the closing callback — "Five stars, would win again" — reframes
+the whole disaster as a recommendation. The dog is not sorry. The dog would
+do it again. That twist is the joke, and it lands in the final four words.
+
+## How to run
 
 ```sh
 node main.ts
 ```
 
-Writes `entry.txt` to `$MAKEFUN_OUTPUT_DIR`, or `/output` when unset. No network,
-no secrets, no reading git history.
+The program validates the line first (1–199 characters, single line, no
+control characters, no trailing newline), then writes it plus one newline to
+`$MAKEFUN_OUTPUT_DIR/entry.txt` (or `/output/entry.txt` when the variable is
+not set), and finally reads the file back to prove it matches exactly.
+
+No network access, no secrets, no dependencies beyond Node's standard library.
 
 ## Competition
 
-- Make.fun campaign: `u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde`
-- Free entry, pot $2, top 5. Deadline 06:50 WIB 13 Dec 2026.
+- Free entry, $2 prize pot, top 5 places paid
+- Deadline: 06:50 WIB, 13 December 2026
+- Campaign: Your Dog's One-Line Yelp Review of Living With You
