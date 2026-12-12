@@ -5,7 +5,7 @@
 // (birthday cake + dead-cat blame) on consequence (£10,000 lost) and craft
 // (star glyphs + closing verdict callback), and beat the 04:15 best
 // challenger (vet walkies) on consequence.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
@@ -24,7 +24,16 @@ validateLine(LINE);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), LINE + "\n", "utf8");
+const outPath = join(outDir, "entry.txt");
+writeFileSync(outPath, LINE + "\n", "utf8");
+
+// Read-back check: the grader reads the file, not our intent — verify the
+// bytes on disk are exactly the chosen line plus one newline, so a partial
+// write or an encoding surprise is caught here instead of at scoring time.
+const written = readFileSync(outPath, "utf8");
+if (written !== LINE + "\n") {
+  throw new Error("gate rule violated: entry.txt does not round-trip the chosen line");
+}
 
 // Gate check, mirroring the sealed scorer in RULES.txt.
 // WHY each rule exists (the scorer checks the file, not our intent):
